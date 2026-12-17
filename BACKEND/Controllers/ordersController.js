@@ -23,6 +23,11 @@ export const createNewOrder = async (req, res, next) => {
       data: newOrder,
     });
   } catch (err) {
-    return next(new ApiError("failed to Create new Order", 500));
+    console.log(err);
+    if (err instanceof ApiError) {
+      return next(err);
+    } else {
+      return next(new ApiError("failed to Create new Order", 500));
+    }
   }
 };
