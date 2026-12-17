@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import EditMyInfo from "../components/editOwenInfo";
 import EditUsersInfo from "../components/adminEditUsers";
 
 export default function UserDetail() {
+  const navigate = useNavigate();
   const { userId } = useParams();
   const [userInfo, setUserInfo] = useState({});
   const [error, setError] = useState("");
@@ -37,12 +39,20 @@ export default function UserDetail() {
     }
   };
   useEffect(() => {
-  
     getUserInfo();
   }, [userId]);
   return (
     <>
-      <div className="min-h-screen flex justify-center items-center">
+      <div className="min-h-screen relative flex justify-center items-center">
+        {" "}
+       <div className="absolute top-4 left-4 text-white">
+  <button
+    className="flex items-center gap-1 cursor-pointer px-3 py-1.5 rounded-lg bg-active/10 backdrop-blur hover:bg-active/20 transition-colors"
+    onClick={() => navigate("/app/users")}
+  >
+    ← Back
+  </button>
+</div>
         {error && (
           <div className="z-40 fixed text-red-500 text-lg  top-0 mt-7  h-16 flex justify-center items-center border border-red-400 px-5 py-1 rounded-2xl bg-red-400/5">
             <span>{error}</span>

@@ -276,13 +276,13 @@ export default function Products() {
                         setDeletingId(p._id);
                         setShowDelete(true);
                       }}
-                      className="text-red-500 border border-red-500 rounded-lg text-xs px-2 py-1 mr-2 hover:bg-red-500 hover:text-white"
+                      className="text-red-500  rounded-lg text-xs px-2 py-1 mr-2 hover:bg-red-500/10  cursor-pointer"
                     >
                       <i className="fa-solid fa-trash-can"></i>
                     </button>
                     <button
                       onClick={() => openUpdate(p)}
-                      className="text-sky-400 border border-sky-400 rounded-lg text-xs px-2 py-1 hover:bg-sky-400 hover:text-white"
+                      className="text-sky-400  rounded-lg text-xs px-2 py-1 hover:bg-sky-400/10  cursor-pointer"
                     >
                       <i className="fa-solid fa-pencil"></i>
                     </button>
