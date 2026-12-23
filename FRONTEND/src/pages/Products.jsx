@@ -57,6 +57,7 @@ export default function Products() {
       setInCount(response.data.totalProducts);
       setLowCount(response.data.LowStockProducts);
       setOutCount(response.data.OutOfStockProducts);
+      
     } catch (error) {
       if (error.response?.status === 401 || error.response?.status === 403) {
         localStorage.removeItem("token");

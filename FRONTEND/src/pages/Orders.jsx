@@ -513,7 +513,7 @@ export default function Orders() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[850px] text-left text-sm">
+            <table className="w-full min-w-212.5 text-left text-sm">
               <thead className="bg-[#0b1522] text-xs uppercase text-slate-400">
                 <tr>
                   <th className="px-5 py-4">Order ID</th>
@@ -530,7 +530,7 @@ export default function Orders() {
                 {orders.map((order) => (
                   <tr
                     key={order._id}
-                    className="transition hover:bg-white/[0.02]"
+                    className="transition hover:bg-white/2"
                   >
                     <td className="px-5 py-4 font-medium text-cyan-400">
                       #{order._id.slice(-6).toUpperCase()}
